@@ -1,0 +1,56 @@
+# Yuri UI 开发指南
+
+打开应用后试着给橘子喂一条小鱼，再对照右侧的 `fish.value++` 和下方的解释。每节围绕一个问题展开，左侧可以切换目录，顶部可以切换章节。内容较长时，目录、正文和代码区分别滚动。
+
+| 章节 | 可以查到什么 |
+|---|---|
+| [Vue 基础](docs/01-vue.md) | 响应式数据、模板语法、类与样式绑定、条件渲染、列表、事件和双向绑定 |
+| [组件](docs/02-components.md) | 原生控件、组件实例、属性、解构、事件和具名双向绑定 |
+| [CSS](docs/03-css.md) | 尺寸与布局、文字、渐变、裁剪、伪元素、状态、过渡和关键帧 |
+| [Tailwind](docs/04-tailwind.md) | 工具类名称、间距换算、字号、圆角、颜色、滚动和覆盖顺序 |
+| [工程实践](docs/05-tooling.md) | 校验、预览、导入文本、复制、应用命令和常见诊断 |
+
+**复制示例**　点“复制代码”会复制当前文件，保留缩进和空行。遇到“关联文件”按钮时，切换过去另存第二个文件，两者放在同一目录。示例文件都在 [src/demos](src/demos)。预览器会模拟复制操作，Windows 原生应用使用系统剪贴板。
+
+## 运行
+
+使用本地 `libs/yuri-ui` 框架与 PATH 中的 `yuc`。在已配置 MSVC、CMake 4 和 Ninja 的开发者终端中执行以下命令。
+
+```powershell
+yuc check src/app.vue --root src
+cmake -S . -B build -G Ninja
+cmake --build build
+.\build\hello-yuri-ui.exe
+```
+
+`yuc build src/app.vue --root src` 或 CMake 构建会把 Vue 生成的模块放到项目根目录的 `generated/cppm/`，把手写 C++ 模块的导出声明放到 `generated/types/`。只更新编辑器提示可以运行 `yuc types`。例如 `src/support/test_export.cppm` 的 `export module test_export` 对应 `import { test } from '@app/test_export'`。框架的 `yuri.platform` 对应 `@yuri/platform`。C++ 导出无需登记 JSON。
+
+只看一个例子时可以直接启动预览。预览器需要已编译的 `yuri-ui-preview`，也可以用环境变量 `YURI_PREVIEW_EXECUTABLE` 指定路径。
+
+```powershell
+yuc watch src/demos/counter.vue --root src --preview
+yuc snapshot src/app.vue --root src --out build/guide.png
+```
+
+## 维护章节
+
+章节正文以 `docs/NN-*.md` 为准，顺序取自文件名和二级标题顺序。每节使用一个标题和短标签、一句介绍、动手提示、一到两个源码链接、说明表格和末尾提示。可复制 [响应式数据](docs/01-vue.md) 的第一节改写。表格两列之间用竖线分隔，内容中请避免竖线。
+
+1. 在 `src/demos/` 新建短小的 Vue 组件。推荐单个文件不超过 16 行，每个文件聚焦一个知识点。
+2. 把示例链接写进章节，第一份是可以直接运行的主文件，第二份可选。保持文件名与导入路径一致。
+3. 运行下面的命令，使用 Python 3.9 或更高版本，无需安装第三方包。
+
+```powershell
+python tools/sync_guide.py
+python tools/sync_guide.py --check
+yuc check src/app.vue --root src
+```
+
+同步工具只更新 [src/app.vue](src/app.vue) 的三个 `guide:…` 标记区，分别负责目录数据、章节按钮和示例挂载。提交时保留同步结果，日常构建与预览不需要 Python。只修改已登记的示例时不用同步，`?raw` 会让代码区和复制内容跟随真实文件更新。
+
+## 与 Web 版本的区别
+
+章节划分参考 [Vue 官方指南](https://vuejs.org/guide/essentials/class-and-style.html)。Yuri UI 通过 yuc 把组件编译成 C++，文中的支持范围以本地框架和编译器为准。
+
+- 支持 `ref`、对象形式的 `:class`、`v-model` 和局部组件。暂不提供浏览器 DOM、`:style`、`computed`、`watch` 或插槽。
+- CSS 和 Tailwind 只实现原生可用的子集。具体用法见 [CSS](docs/03-css.md) 和 [Tailwind](docs/04-tailwind.md)。

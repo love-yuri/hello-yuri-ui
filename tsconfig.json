@@ -1,0 +1,21 @@
+{
+  "extends": "./libs/yuri-ui/tsconfig.json",
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": true,
+    "paths": {
+      "yuri-ui": ["./libs/yuri-ui/types/yuri-ui.d.ts"],
+      "@app/*": ["./generated/types/app-*"],
+      "@yuri/*": ["./generated/types/yuri-*"]
+    }
+  },
+  "vueCompilerOptions": {
+    "globalTypesPath": "./.cache/vue-global-types.d.ts"
+  },
+  "include": [
+    "src/**/*.vue",
+    "src/**/*.d.ts",
+    "generated/types/**/*.d.ts",
+    "./libs/yuri-ui/types/**/*.d.ts"
+  ]
+}
