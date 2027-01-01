@@ -1,5 +1,6 @@
 {
   "name": "hello-yuri-ui",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "web-types": "./libs/yuri-ui/web-types.json"
 }

@@ -64,3 +64,7 @@ yuc check src/app.vue --root src
 
 - 支持 `ref`、对象形式的 `:class`、`v-model` 和局部组件。暂不提供浏览器 DOM、`:style`、`computed`、`watch` 或插槽。
 - CSS 和 Tailwind 只实现原生可用的子集。具体用法见 [CSS](docs/03-css.md) 和 [Tailwind](docs/04-tailwind.md)。
+
+## 许可证
+
+本项目采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)。许可证第 2 条将 Anthropic、其关联方及为其利益运行的 Claude、Claude Code 等系统排除在授权范围外。第三方组件沿用各自的许可证。
