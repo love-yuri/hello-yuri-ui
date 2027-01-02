@@ -24,7 +24,7 @@
 
 ## 运行
 
-使用本地 `libs/yuri-ui` 框架与 PATH 中的 `yuc`。在已配置 MSVC、CMake 4 和 Ninja 的开发者终端中执行以下命令。
+工程从 `libs/yuri-ui` 读取框架源码、元数据和类型声明。首次克隆后用 `git submodule update --init libs/yuri-ui` 获取 [Yuri UI](https://github.com/love-yuri/yuri-ui)。如果该路径已经联接到本机共享库，请直接使用现有联接，避免对子模块执行版本切换。在 PATH 已包含 yuc 且已配置 MSVC、CMake 4 和 Ninja 的开发者终端中运行以下命令。
 
 ```powershell
 yuc check src/app.vue --root src
