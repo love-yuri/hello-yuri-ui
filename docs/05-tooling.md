@@ -10,12 +10,13 @@
 
 | 写法 | 说明 |
 |---|---|
+| `yuc create demo` | 设置 YURI_UI_ROOT 后，新项目的 libs/yuri-ui 默认链接该目录，输出会显示目标路径。 |
 | `yuc check` | 在项目根目录运行 yuc check src/hello.vue --root src 检查组件。 |
 | `yuc watch` | 运行 yuc watch src/hello.vue --root src --preview，保存后刷新。 |
 | `yuc types` | 扫描 C++ 模块导出，更新 generated/types。正常构建也会增量更新。 |
-| `yuri_add_views` | CMake 只需要登记入口文件，编译器会跟踪局部组件和文本资源。 |
+| `yuri_add_views` | 用 MAIN 链接自动生成的入口。保留手写 main.cpp 时省略 MAIN。 |
 
-> Yuri UI 支持 Vue 语法子集。浏览器插件和 DOM API 不能直接导入。
+> 仅 app.vue 可带一个独立的应用配置块。窗口标题、尺寸、原生窗口和服务的完整示例见 docs/native.md。
 
 ## 预览与快照 · preview
 
@@ -100,7 +101,7 @@
 | `原生实现` | src/support/demo_support.cppm 调用平台提供的剪贴板接口。 |
 | `@preview copyText` | 这条可选的 C++ 注释让预览器模拟复制。原生程序直接调用函数。 |
 
-> 移植示例时带上 demo.support 模块。只需复制文本时可以直接调用平台的 clipboard_set_text。
+> 属性引用、记录类型、原生组件和默认插槽的 C++ 与 Vue 示例见 docs/native.md。
 
 ## 排查编译错误 · yuc-check
 

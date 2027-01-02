@@ -16,6 +16,8 @@
 | [Tailwind](docs/04-tailwind.md) | 工具类名称、间距换算、字号、圆角、颜色、滚动和覆盖顺序 |
 | [工程实践](docs/05-tooling.md) | 校验、预览、导入文本、复制、应用命令和常见诊断 |
 
+[应用入口与原生组件](docs/native.md) 是工程实践的补充，包含需要在独立工程里编译的 C++ 模块、Vue 组件和入口配置。
+
 在 CSS 章节选择“渐变背景”，对照 [css_color.vue](src/demos/css_color.vue) 里的 `linear-gradient`。其中 `110deg` 决定渐变方向，三个色标分别对应色条上的橙色、粉色和紫色。
 
 ![CSS 渐变背景示例，左侧展示三色渐变，右侧展示渐变角度和色标，下方解释各参数的用法](docs/images/css-gradient.png)
@@ -33,7 +35,7 @@ cmake --build build
 .\build\hello-yuri-ui.exe
 ```
 
-`yuc build src/app.vue --root src` 或 CMake 构建会把 Vue 生成的模块放到项目根目录的 `generated/cppm/`，把手写 C++ 模块的导出声明放到 `generated/types/`。只更新编辑器提示可以运行 `yuc types`。例如 `src/support/test_export.cppm` 的 `export module test_export` 对应 `import { test } from '@app/test_export'`。框架的 `yuri.platform` 对应 `@yuri/platform`。C++ 导出无需登记 JSON。
+`yuc build src/app.vue --root src` 或 CMake 构建会把 Vue 生成的模块放到项目根目录的 `generated/cppm/`，把手写 C++ 模块的导出声明放到 `generated/types/`。本指南通过 [src/main.cpp](src/main.cpp) 设置窗口最小尺寸，CMake 省略了 `MAIN`，不会链接自动生成的入口。单独生成视图可运行 `yuc build src/app.vue --root src --no-main`。只更新编辑器提示可以运行 `yuc types`。例如 `src/support/test_export.cppm` 的 `export module test_export` 对应 `import { test } from '@app/test_export'`。框架的 `yuri.platform` 对应 `@yuri/platform`。
 
 只看一个例子时可以直接启动预览。预览器需要已编译的 `yuri-ui-preview`，也可以用环境变量 `YURI_PREVIEW_EXECUTABLE` 指定路径。独立预览器与原生应用的实现范围有差异，文字对齐、悬停提示、组件重建、弹层和原生工厂请在编译后的应用中验证。
 
