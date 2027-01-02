@@ -13,6 +13,9 @@ include("${YURI_SOURCE_DIR}/cmake/yuri-ui-views.cmake")
 project(hello-yuri-ui LANGUAGES CXX)
 
 add_subdirectory("${YURI_SOURCE_DIR}" yuri-ui EXCLUDE_FROM_ALL)
+if(NOT ANDROID AND NOT TARGET yuri-ui-preview)
+  add_subdirectory("${YURI_SOURCE_DIR}/preview" preview EXCLUDE_FROM_ALL)
+endif()
 
 add_executable(hello-yuri-ui src/main.cpp)
 file(GLOB_RECURSE app_modules CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cppm")

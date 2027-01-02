@@ -35,9 +35,10 @@ cmake --build build
 
 `yuc build src/app.vue --root src` 或 CMake 构建会把 Vue 生成的模块放到项目根目录的 `generated/cppm/`，把手写 C++ 模块的导出声明放到 `generated/types/`。只更新编辑器提示可以运行 `yuc types`。例如 `src/support/test_export.cppm` 的 `export module test_export` 对应 `import { test } from '@app/test_export'`。框架的 `yuri.platform` 对应 `@yuri/platform`。C++ 导出无需登记 JSON。
 
-只看一个例子时可以直接启动预览。预览器需要已编译的 `yuri-ui-preview`，也可以用环境变量 `YURI_PREVIEW_EXECUTABLE` 指定路径。
+只看一个例子时可以直接启动预览。预览器需要已编译的 `yuri-ui-preview`，也可以用环境变量 `YURI_PREVIEW_EXECUTABLE` 指定路径。独立预览器与原生应用的实现范围有差异，文字对齐、悬停提示、组件重建、弹层和原生工厂请在编译后的应用中验证。
 
 ```powershell
+cmake --build build --target yuri-ui-preview
 yuc watch src/demos/counter.vue --root src --preview
 yuc snapshot src/app.vue --root src --out build/guide.png
 ```
