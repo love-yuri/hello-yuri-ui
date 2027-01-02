@@ -135,3 +135,72 @@
 | `默认名称` | 未指定参数时，对应的属性和事件是 modelValue 和 update:modelValue。 |
 
 > 两份文件里的属性类型和事件参数类型必须一致。需要写入的父级目标必须是可写引用。
+
+## 叠放与点击 · Layers
+
+把底色和文字叠在同一区域。让外层统一处理点击，再按当前状态给出悬停提示。
+
+**动手** 悬停看提示，点击切换饭碗
+
+[stacked.vue](../src/demos/stacked.vue)
+
+| 写法 | 说明 |
+|---|---|
+| `Layers` | 子节点按声明顺序叠放，后写的文字盖在底色上。 |
+| `@click` | VBox、HBox、Layers 和 ScrollArea 可以直接响应点击。 |
+| `title 与 :title` | title 给出固定提示，:title 绑定字符串表达式，随状态更新。 |
+| `pointer-events-none` | 装饰层跳过命中测试。使用 pointer-events-auto 恢复常规行为。 |
+
+> scoped CSS 对应 pointer-events 的 none 和 auto。请在原生应用中检查悬停与点击。
+
+## 虚拟列表 · LazyColumn
+
+固定每行高度，只挂载视口附近的条目。快滚到底时，提前提醒用户补货。
+
+**动手** 向下滚动，观察库存提示
+
+[meal_list.vue](../src/demos/meal_list.vue)
+
+| 写法 | 说明 |
+|---|---|
+| `item-height` | 行高必须是正数常量。没有指定高度或 flex 时，列表默认填充剩余空间。 |
+| `v-for 与 :key` | 只有一个直接子节点，在它上面声明循环和稳定主键。 |
+| `overscan` | 视口上下两侧各额外挂载的行数，默认 3。 |
+| `prefetch` | 剩余行数达到阈值就触发 @reach-end，默认 0。预取不会增加挂载行数。 |
+| `@reach-end` | 取当前视口和滚轮目标位置中更靠后的一处。短页追加后可能再次触发。 |
+
+> overscan 和 prefetch 都是非负整数常量。分页回调要检查是否正在加载、是否还有下一页。
+
+## 锚定弹层 · Popup
+
+把加餐说明放在按钮上方。弹层相对父容器定位，打开时周围控件保持原位。
+
+**动手** 点击查看加餐，再按 Esc
+
+[meal_popup.vue](../src/demos/meal_popup.vue)
+
+| 写法 | 说明 |
+|---|---|
+| `v-model="open"` | 绑定可写的布尔 ref。按 Esc、点击外部或失焦时关闭并回写 false。 |
+| `placement` | 静态方向可选 top、bottom、left、right，默认 bottom。 |
+| `gap` | 与锚点的距离，使用非负数常量，默认 0。 |
+| `内容根节点` | 一个锚点容器只放一个直接子项 Popup。弹层内部只有一个根节点，样式写在根上。 |
+
+> 运行原生应用检查弹层位置。绑定错误、间距为负或有多个根节点时会报 INVALID_POPUP。
+
+## 右键菜单 · #contextmenu
+
+把操作放进容器的菜单插槽。右键打开菜单时读取标题，选中菜单项才执行回调。
+
+**动手** 右键点击晚餐，改成虾仁
+
+[meal_menu.vue](../src/demos/meal_menu.vue)
+
+| 写法 | 说明 |
+|---|---|
+| `#contextmenu` | 等价于 v-slot:contextmenu。每个原生容器最多声明一个无参数的菜单插槽。 |
+| `MenuItem` | 标题由文本和插值组成，每项只接受一个 @click。菜单至少要有一项。 |
+| `MenuSeparator` | 空分隔线只能放在两项之间，不能连续使用。 |
+| `行内菜单` | 在 LazyColumn 的行容器中声明插槽，标题和事件都能读取当前行。 |
+
+> 菜单不参与布局。按 Esc、失焦、点击外部或滚动所在列表都能关闭它。

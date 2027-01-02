@@ -83,7 +83,7 @@
 | `letter-spacing` | 为相邻字形增加逻辑间距，适合较短的标题和标识。 |
 | `color` | 改变前景色。需要控制每一行的颜色时，在对应的文字标签上设置。 |
 
-> Label 使用单行布局。这里不支持 line-height 和 text-align，居中可以交给外层布局。
+> Label 使用单行布局。text-align 可静态指定 left、center 或 right，在标签自身宽度内对齐。暂不支持 line-height。
 
 ## 颜色与透明度 · rgba()
 
@@ -287,4 +287,54 @@
 | `减少动效` | 用 prefers-reduced-motion 的 reduce 条件声明适配规则。 |
 | `animation: none` | 在减少动效的规则内关闭动画。过渡也可以用 transition: none 禁用。 |
 
-> 这里的 @media 只识别减少动效偏好，暂不支持按窗口宽度切换布局。
+> @media 还支持 prefers-color-scheme。暂不支持按窗口宽度切换布局。
+
+## 引入外部样式 · style src
+
+把值日表的外观单独放进 CSS 文件，其他组件也可以引用这份样式。
+
+**动手** 在关联文件中修改底色
+
+[css_file.vue](../src/demos/css_file.vue) · [note.css](../src/demos/note.css)
+
+| 写法 | 说明 |
+|---|---|
+| `style scoped src` | src 指向相对路径。带 src 的样式块要留空，追加规则请另写一个样式块。 |
+| `import './note.css'` | 也可在脚本中引入。先展开脚本导入，再按文件顺序处理各个 style 块。 |
+| `@import` | CSS 开头可写 @import "./note.css"; 或 @import url("./note.css");，相对当前文件解析。 |
+| `编译依赖` | UTF-8 的 .css 文件在编译时展开，按组件隔离。build、watch 和 CMake 会跟踪间接依赖。 |
+
+> 各种方式可按需选用。出现 CSS_IMPORT_CYCLE 时，请按诊断定位文件，去掉循环引用。
+
+## 明暗主题 · prefers-color-scheme
+
+默认使用暖色卡片。在应用切换到暗色主题后，同一个标签改用深色背景和浅色文字。
+
+**动手** 对照默认规则与暗色规则
+
+[css_scheme.vue](../src/demos/css_scheme.vue)
+
+| 写法 | 说明 |
+|---|---|
+| `dark 与 light` | 根据框架当前主题选择样式。主题切换时更新匹配的颜色。 |
+| `单类选择器` | 查询内使用 .card 这样的普通类，限制为 color、background 和 background-color 颜色声明。 |
+| `set_theme` | 原生端用 ui::theme::set_theme 切换 light_theme()、dark_theme() 或自定义主题。 |
+
+> 自定义主题通过 Theme::dark 表明明暗。也可以用 Tailwind 章节的 dark: 颜色工具类。
+
+## 动态类过渡 · :class
+
+把过渡定义在基础类中，再用布尔状态同时控制毛线球的位置、亮度和透明度。
+
+**动手** 连续点击，让毛线球往返
+
+[css_move.vue](../src/demos/css_move.vue)
+
+| 写法 | 说明 |
+|---|---|
+| `transform` | far 生效时向右平移 56px，移除时回到基础位置。 |
+| `transition` | 基础类上的过渡在两次切换之间一直有效。 |
+| `opacity` | 在动态类中单独改变不透明度，未设置的样式沿用基础规则。 |
+| `filter` | brightness(1.2) 调亮颜色。状态变化时只更新对应的样式属性。 |
+
+> 过渡会同时用于进入和退出。示例只为位移设置了过渡，所以亮度和透明度立即改变。

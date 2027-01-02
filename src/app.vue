@@ -33,6 +33,9 @@ import Model from './demos/model.vue'
 import modelSource from './demos/model.vue?raw'
 import ScriptTypes from './demos/script_types.vue'
 import script_typesSource from './demos/script_types.vue?raw'
+import ResetPaw from './demos/reset_paw.vue'
+import reset_pawSource from './demos/reset_paw.vue?raw'
+import pawSource from './demos/paw.vue?raw'
 import Boxes from './demos/boxes.vue'
 import boxesSource from './demos/boxes.vue?raw'
 import Buttons from './demos/buttons.vue'
@@ -41,7 +44,6 @@ import ScrollDemo from './demos/scroll_demo.vue'
 import scroll_demoSource from './demos/scroll_demo.vue?raw'
 import Instances from './demos/instances.vue'
 import instancesSource from './demos/instances.vue?raw'
-import pawSource from './demos/paw.vue?raw'
 import PropsDemo from './demos/props_demo.vue'
 import props_demoSource from './demos/props_demo.vue?raw'
 import badgeSource from './demos/badge.vue?raw'
@@ -54,6 +56,14 @@ import bellSource from './demos/bell.vue?raw'
 import Components from './demos/components.vue'
 import componentsSource from './demos/components.vue?raw'
 import toggle_chipSource from './demos/toggle_chip.vue?raw'
+import Stacked from './demos/stacked.vue'
+import stackedSource from './demos/stacked.vue?raw'
+import MealList from './demos/meal_list.vue'
+import meal_listSource from './demos/meal_list.vue?raw'
+import MealPopup from './demos/meal_popup.vue'
+import meal_popupSource from './demos/meal_popup.vue?raw'
+import MealMenu from './demos/meal_menu.vue'
+import meal_menuSource from './demos/meal_menu.vue?raw'
 import CssScope from './demos/css_scope.vue'
 import css_scopeSource from './demos/css_scope.vue?raw'
 import CssBox from './demos/css_box.vue'
@@ -88,6 +98,13 @@ import CssMotion from './demos/css_motion.vue'
 import css_motionSource from './demos/css_motion.vue?raw'
 import CssReduced from './demos/css_reduced.vue'
 import css_reducedSource from './demos/css_reduced.vue?raw'
+import CssFile from './demos/css_file.vue'
+import css_fileSource from './demos/css_file.vue?raw'
+import noteCssSource from './demos/note.css?raw'
+import CssScheme from './demos/css_scheme.vue'
+import css_schemeSource from './demos/css_scheme.vue?raw'
+import CssMove from './demos/css_move.vue'
+import css_moveSource from './demos/css_move.vue?raw'
 import TailwindVisual from './demos/tailwind_visual.vue'
 import tailwind_visualSource from './demos/tailwind_visual.vue?raw'
 import TailwindLayout from './demos/tailwind_layout.vue'
@@ -118,6 +135,8 @@ import CssDynamic from './demos/css_dynamic.vue'
 import css_dynamicSource from './demos/css_dynamic.vue?raw'
 import TwPriority from './demos/tw_priority.vue'
 import tw_prioritySource from './demos/tw_priority.vue?raw'
+import TwScheme from './demos/tw_scheme.vue'
+import tw_schemeSource from './demos/tw_scheme.vue?raw'
 import QuickStart from './demos/quick_start.vue'
 import quick_startSource from './demos/quick_start.vue?raw'
 import PreviewDemo from './demos/preview_demo.vue'
@@ -318,6 +337,19 @@ const lessons = ref([
     other: ''
   },
   {
+    group: "Vue 基础",
+    title: "重置组件状态",
+    tag: ":key",
+    intro: "一轮游戏结束后，换一个键，让下一轮从全新的计数器开始。",
+    action: "拍几次爪，再点下一轮",
+    rows: ":key=\"round\"|没有 v-for 时也可以给组件绑定字符串、数字或布尔值。\nround.value++|键变化时销毁旧实例，重新创建 Paw，内部的 n 回到 0。\n键不变|保留内部的 ref 和滚动位置。只更新数据时可直接修改 props 的来源。",
+    tip: "该用法适用于导入的 Vue 组件和原生工厂组件。列表中的 :key 用来识别每一行。",
+    file: "reset_paw.vue",
+    extra: "paw.vue",
+    code: reset_pawSource,
+    other: pawSource
+  },
+  {
     group: "组件",
     title: "原生布局",
     tag: "VBox",
@@ -422,6 +454,58 @@ const lessons = ref([
     other: toggle_chipSource
   },
   {
+    group: "组件",
+    title: "叠放与点击",
+    tag: "Layers",
+    intro: "把底色和文字叠在同一区域。让外层统一处理点击，再按当前状态给出悬停提示。",
+    action: "悬停看提示，点击切换饭碗",
+    rows: "Layers|子节点按声明顺序叠放，后写的文字盖在底色上。\n@click|VBox、HBox、Layers 和 ScrollArea 可以直接响应点击。\ntitle 与 :title|title 给出固定提示，:title 绑定字符串表达式，随状态更新。\npointer-events-none|装饰层跳过命中测试。使用 pointer-events-auto 恢复常规行为。",
+    tip: "scoped CSS 对应 pointer-events 的 none 和 auto。请在原生应用中检查悬停与点击。",
+    file: "stacked.vue",
+    extra: "",
+    code: stackedSource,
+    other: ''
+  },
+  {
+    group: "组件",
+    title: "虚拟列表",
+    tag: "LazyColumn",
+    intro: "固定每行高度，只挂载视口附近的条目。快滚到底时，提前提醒用户补货。",
+    action: "向下滚动，观察库存提示",
+    rows: "item-height|行高必须是正数常量。没有指定高度或 flex 时，列表默认填充剩余空间。\nv-for 与 :key|只有一个直接子节点，在它上面声明循环和稳定主键。\noverscan|视口上下两侧各额外挂载的行数，默认 3。\nprefetch|剩余行数达到阈值就触发 @reach-end，默认 0。预取不会增加挂载行数。\n@reach-end|取当前视口和滚轮目标位置中更靠后的一处。短页追加后可能再次触发。",
+    tip: "overscan 和 prefetch 都是非负整数常量。分页回调要检查是否正在加载、是否还有下一页。",
+    file: "meal_list.vue",
+    extra: "",
+    code: meal_listSource,
+    other: ''
+  },
+  {
+    group: "组件",
+    title: "锚定弹层",
+    tag: "Popup",
+    intro: "把加餐说明放在按钮上方。弹层相对父容器定位，打开时周围控件保持原位。",
+    action: "点击查看加餐，再按 Esc",
+    rows: "v-model=\"open\"|绑定可写的布尔 ref。按 Esc、点击外部或失焦时关闭并回写 false。\nplacement|静态方向可选 top、bottom、left、right，默认 bottom。\ngap|与锚点的距离，使用非负数常量，默认 0。\n内容根节点|一个锚点容器只放一个直接子项 Popup。弹层内部只有一个根节点，样式写在根上。",
+    tip: "运行原生应用检查弹层位置。绑定错误、间距为负或有多个根节点时会报 INVALID_POPUP。",
+    file: "meal_popup.vue",
+    extra: "",
+    code: meal_popupSource,
+    other: ''
+  },
+  {
+    group: "组件",
+    title: "右键菜单",
+    tag: "#contextmenu",
+    intro: "把操作放进容器的菜单插槽。右键打开菜单时读取标题，选中菜单项才执行回调。",
+    action: "右键点击晚餐，改成虾仁",
+    rows: "#contextmenu|等价于 v-slot:contextmenu。每个原生容器最多声明一个无参数的菜单插槽。\nMenuItem|标题由文本和插值组成，每项只接受一个 @click。菜单至少要有一项。\nMenuSeparator|空分隔线只能放在两项之间，不能连续使用。\n行内菜单|在 LazyColumn 的行容器中声明插槽，标题和事件都能读取当前行。",
+    tip: "菜单不参与布局。按 Esc、失焦、点击外部或滚动所在列表都能关闭它。",
+    file: "meal_menu.vue",
+    extra: "",
+    code: meal_menuSource,
+    other: ''
+  },
+  {
     group: "CSS",
     title: "作用域与层叠",
     tag: "scoped",
@@ -480,7 +564,7 @@ const lessons = ref([
     intro: "用字号建立层次，用字重强调标题。增加字距时要为整行预留更宽的空间。",
     action: "看字母间距和字重",
     rows: "font-size|这里 1.5rem 等于 24px。也能用 px 或 pt。\nfont-weight|可写 normal、bold 或百位数值。600 及以上会映射为粗体。\nletter-spacing|为相邻字形增加逻辑间距，适合较短的标题和标识。\ncolor|改变前景色。需要控制每一行的颜色时，在对应的文字标签上设置。",
-    tip: "Label 使用单行布局。这里不支持 line-height 和 text-align，居中可以交给外层布局。",
+    tip: "Label 使用单行布局。text-align 可静态指定 left、center 或 right，在标签自身宽度内对齐。暂不支持 line-height。",
     file: "css_text.vue",
     extra: "",
     code: css_textSource,
@@ -636,10 +720,49 @@ const lessons = ref([
     intro: "为循环动画提供暂停方式。打开系统减少动效偏好时，可以把连续动画关闭。",
     action: "移到呼吸文字上暂停动画",
     rows: "animation-play-state|运行时为 running。悬停时改为 paused，离开会继续计时。\n暂停与恢复|暂停时释放动画对属性的控制，恢复时从原来的时间点继续。\n减少动效|用 prefers-reduced-motion 的 reduce 条件声明适配规则。\nanimation: none|在减少动效的规则内关闭动画。过渡也可以用 transition: none 禁用。",
-    tip: "这里的 @media 只识别减少动效偏好，暂不支持按窗口宽度切换布局。",
+    tip: "@media 还支持 prefers-color-scheme。暂不支持按窗口宽度切换布局。",
     file: "css_reduced.vue",
     extra: "",
     code: css_reducedSource,
+    other: ''
+  },
+  {
+    group: "CSS",
+    title: "引入外部样式",
+    tag: "style src",
+    intro: "把值日表的外观单独放进 CSS 文件，其他组件也可以引用这份样式。",
+    action: "在关联文件中修改底色",
+    rows: "style scoped src|src 指向相对路径。带 src 的样式块要留空，追加规则请另写一个样式块。\nimport './note.css'|也可在脚本中引入。先展开脚本导入，再按文件顺序处理各个 style 块。\n@import|CSS 开头可写 @import \"./note.css\"; 或 @import url(\"./note.css\");，相对当前文件解析。\n编译依赖|UTF-8 的 .css 文件在编译时展开，按组件隔离。build、watch 和 CMake 会跟踪间接依赖。",
+    tip: "各种方式可按需选用。出现 CSS_IMPORT_CYCLE 时，请按诊断定位文件，去掉循环引用。",
+    file: "css_file.vue",
+    extra: "note.css",
+    code: css_fileSource,
+    other: noteCssSource
+  },
+  {
+    group: "CSS",
+    title: "明暗主题",
+    tag: "prefers-color-scheme",
+    intro: "默认使用暖色卡片。在应用切换到暗色主题后，同一个标签改用深色背景和浅色文字。",
+    action: "对照默认规则与暗色规则",
+    rows: "dark 与 light|根据框架当前主题选择样式。主题切换时更新匹配的颜色。\n单类选择器|查询内使用 .card 这样的普通类，限制为 color、background 和 background-color 颜色声明。\nset_theme|原生端用 ui::theme::set_theme 切换 light_theme()、dark_theme() 或自定义主题。",
+    tip: "自定义主题通过 Theme::dark 表明明暗。也可以用 Tailwind 章节的 dark: 颜色工具类。",
+    file: "css_scheme.vue",
+    extra: "",
+    code: css_schemeSource,
+    other: ''
+  },
+  {
+    group: "CSS",
+    title: "动态类过渡",
+    tag: ":class",
+    intro: "把过渡定义在基础类中，再用布尔状态同时控制毛线球的位置、亮度和透明度。",
+    action: "连续点击，让毛线球往返",
+    rows: "transform|far 生效时向右平移 56px，移除时回到基础位置。\ntransition|基础类上的过渡在两次切换之间一直有效。\nopacity|在动态类中单独改变不透明度，未设置的样式沿用基础规则。\nfilter|brightness(1.2) 调亮颜色。状态变化时只更新对应的样式属性。",
+    tip: "过渡会同时用于进入和退出。示例只为位移设置了过渡，所以亮度和透明度立即改变。",
+    file: "css_move.vue",
+    extra: "",
+    code: css_moveSource,
     other: ''
   },
   {
@@ -752,7 +875,7 @@ const lessons = ref([
     tag: "text-*",
     intro: "同一组 text 工具类既能指定字号，也能指定颜色。一个控件上可以同时使用这两种类。",
     action: "对比标题、正文和说明",
-    rows: "text-xs / sm|对应 12px 和 14px，适合短标签与辅助说明。\ntext-base / lg|对应 16px 和 18px，适合正文与小标题。\ntext-xl / 2xl|对应 20px 和 24px。text-3xl、4xl、5xl 依次为 30、36、48px。\ntext-[17px]|带长度单位会识别为字号。text-[#334155] 会识别为文字颜色。",
+    rows: "text-xs / sm|对应 12px 和 14px，适合短标签与辅助说明。\ntext-base / lg|对应 16px 和 18px，适合正文与小标题。\ntext-xl / 2xl|对应 20px 和 24px。text-3xl、4xl、5xl 依次为 30、36、48px。\ntext-[17px]|带长度单位会识别为字号。text-[#334155] 会识别为文字颜色。\n水平对齐|text-left、text-center 和 text-right 分别在标签内左对齐、居中和右对齐。",
     tip: "字重和字距可以用 scoped CSS 的 font-weight 和 letter-spacing 补充。",
     file: "tw_type.vue",
     extra: "",
@@ -835,6 +958,19 @@ const lessons = ref([
     file: "tw_priority.vue",
     extra: "",
     code: tw_prioritySource,
+    other: ''
+  },
+  {
+    group: "Tailwind",
+    title: "暗色配色",
+    tag: "dark:",
+    intro: "在默认配色旁写上暗色主题的前景色与背景色。可同时使用色板和自定义颜色。",
+    action: "找出读书灯的两对颜色",
+    rows: "dark:text-indigo-100|暗色主题下用浅色文字，亮色主题仍用 text-indigo-900。\ndark:bg-[#312951]|暗色主题下背景使用指定的十六进制颜色。\ndark: 的范围|仅支持 text-*、bg-* 中的颜色值。不能用来切换字号或布局。",
+    tip: "要同时控制多条规则，可在 scoped 样式内使用 @media (prefers-color-scheme: dark)。",
+    file: "tw_scheme.vue",
+    extra: "",
+    code: tw_schemeSource,
     other: ''
   },
   {
@@ -971,16 +1107,16 @@ function copy(): void {
                 @click="select(0)">Vue 基础
         </Button>
         <Button variant="Ghost" class="tab" :class="{ active: group === '组件' }"
-                @click="select(14)">组件
+                @click="select(15)">组件
         </Button>
         <Button variant="Ghost" class="tab" :class="{ active: group === 'CSS' }"
-                @click="select(22)">CSS
+                @click="select(27)">CSS
         </Button>
         <Button variant="Ghost" class="tab" :class="{ active: group === 'Tailwind' }"
-                @click="select(39)">Tailwind
+                @click="select(47)">Tailwind
         </Button>
         <Button variant="Ghost" class="tab" :class="{ active: group === '工程实践' }"
-                @click="select(54)">工程实践
+                @click="select(63)">工程实践
         </Button>
         <!-- guide:tabs:end -->
       </HBox>
@@ -1060,53 +1196,62 @@ function copy(): void {
                   <Events v-if="page === 11"/>
                   <Model v-if="page === 12"/>
                   <ScriptTypes v-if="page === 13"/>
-                  <Boxes v-if="page === 14"/>
-                  <Buttons v-if="page === 15"/>
-                  <ScrollDemo v-if="page === 16"/>
-                  <Instances v-if="page === 17"/>
-                  <PropsDemo v-if="page === 18"/>
-                  <PropRefs v-if="page === 19"/>
-                  <EmitDemo v-if="page === 20"/>
-                  <Components v-if="page === 21"/>
-                  <CssScope v-if="page === 22"/>
-                  <CssBox v-if="page === 23"/>
-                  <CssSize v-if="page === 24"/>
-                  <CssFlex v-if="page === 25"/>
-                  <CssText v-if="page === 26"/>
-                  <CssPalette v-if="page === 27"/>
-                  <CssColor v-if="page === 28"/>
-                  <CssBorder v-if="page === 29"/>
-                  <CssShadow v-if="page === 30"/>
-                  <CssClip v-if="page === 31"/>
-                  <CssPseudo v-if="page === 32"/>
-                  <CssTransform v-if="page === 33"/>
-                  <CssFilter v-if="page === 34"/>
-                  <CssPress v-if="page === 35"/>
-                  <CssStates v-if="page === 36"/>
-                  <CssMotion v-if="page === 37"/>
-                  <CssReduced v-if="page === 38"/>
-                  <TailwindVisual v-if="page === 39"/>
-                  <TailwindLayout v-if="page === 40"/>
-                  <TwAxis v-if="page === 41"/>
-                  <TwFlex v-if="page === 42"/>
-                  <TwGap v-if="page === 43"/>
-                  <TwSpace v-if="page === 44"/>
-                  <TwSize v-if="page === 45"/>
-                  <TwRadius v-if="page === 46"/>
-                  <TwType v-if="page === 47"/>
-                  <TwColors v-if="page === 48"/>
-                  <TwArbitrary v-if="page === 49"/>
-                  <TwScroll v-if="page === 50"/>
-                  <TwHidden v-if="page === 51"/>
-                  <CssDynamic v-if="page === 52"/>
-                  <TwPriority v-if="page === 53"/>
-                  <QuickStart v-if="page === 54"/>
-                  <PreviewDemo v-if="page === 55"/>
-                  <SourceFile v-if="page === 56"/>
-                  <SplitText v-if="page === 57"/>
-                  <Clipboard v-if="page === 58"/>
-                  <NativeApi v-if="page === 59"/>
-                  <Diagnosis v-if="page === 60"/>
+                  <ResetPaw v-if="page === 14"/>
+                  <Boxes v-if="page === 15"/>
+                  <Buttons v-if="page === 16"/>
+                  <ScrollDemo v-if="page === 17"/>
+                  <Instances v-if="page === 18"/>
+                  <PropsDemo v-if="page === 19"/>
+                  <PropRefs v-if="page === 20"/>
+                  <EmitDemo v-if="page === 21"/>
+                  <Components v-if="page === 22"/>
+                  <Stacked v-if="page === 23"/>
+                  <MealList v-if="page === 24"/>
+                  <MealPopup v-if="page === 25"/>
+                  <MealMenu v-if="page === 26"/>
+                  <CssScope v-if="page === 27"/>
+                  <CssBox v-if="page === 28"/>
+                  <CssSize v-if="page === 29"/>
+                  <CssFlex v-if="page === 30"/>
+                  <CssText v-if="page === 31"/>
+                  <CssPalette v-if="page === 32"/>
+                  <CssColor v-if="page === 33"/>
+                  <CssBorder v-if="page === 34"/>
+                  <CssShadow v-if="page === 35"/>
+                  <CssClip v-if="page === 36"/>
+                  <CssPseudo v-if="page === 37"/>
+                  <CssTransform v-if="page === 38"/>
+                  <CssFilter v-if="page === 39"/>
+                  <CssPress v-if="page === 40"/>
+                  <CssStates v-if="page === 41"/>
+                  <CssMotion v-if="page === 42"/>
+                  <CssReduced v-if="page === 43"/>
+                  <CssFile v-if="page === 44"/>
+                  <CssScheme v-if="page === 45"/>
+                  <CssMove v-if="page === 46"/>
+                  <TailwindVisual v-if="page === 47"/>
+                  <TailwindLayout v-if="page === 48"/>
+                  <TwAxis v-if="page === 49"/>
+                  <TwFlex v-if="page === 50"/>
+                  <TwGap v-if="page === 51"/>
+                  <TwSpace v-if="page === 52"/>
+                  <TwSize v-if="page === 53"/>
+                  <TwRadius v-if="page === 54"/>
+                  <TwType v-if="page === 55"/>
+                  <TwColors v-if="page === 56"/>
+                  <TwArbitrary v-if="page === 57"/>
+                  <TwScroll v-if="page === 58"/>
+                  <TwHidden v-if="page === 59"/>
+                  <CssDynamic v-if="page === 60"/>
+                  <TwPriority v-if="page === 61"/>
+                  <TwScheme v-if="page === 62"/>
+                  <QuickStart v-if="page === 63"/>
+                  <PreviewDemo v-if="page === 64"/>
+                  <SourceFile v-if="page === 65"/>
+                  <SplitText v-if="page === 66"/>
+                  <Clipboard v-if="page === 67"/>
+                  <NativeApi v-if="page === 68"/>
+                  <Diagnosis v-if="page === 69"/>
                   <!-- guide:demos:end -->
                 </VBox>
               </VBox>
@@ -1117,7 +1262,7 @@ function copy(): void {
 
             <VBox flex="1">
               <HBox class="tools items-center">
-                <span class="fileIcon">Vue</span>
+                <span class="fileIcon">{{ child && lessons[page].extra.split('.css').length > 1 ? 'CSS' : 'Vue' }}</span>
                 <span class="filename">{{ child ? lessons[page].extra : lessons[page].file }}</span>
                 <div flex="1"/>
                 <Button variant="Ghost" class="copy" v-show="lessons[page].extra !== ''"

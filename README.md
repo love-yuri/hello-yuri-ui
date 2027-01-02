@@ -11,9 +11,9 @@
 | 章节 | 可以查到什么 |
 |---|---|
 | [Vue 基础](docs/01-vue.md) | 响应式数据、模板语法、类与样式绑定、条件渲染、列表、事件和双向绑定 |
-| [组件](docs/02-components.md) | 原生控件、组件实例、属性、解构、事件和具名双向绑定 |
-| [CSS](docs/03-css.md) | 尺寸与布局、文字、渐变、裁剪、伪元素、状态、过渡和关键帧 |
-| [Tailwind](docs/04-tailwind.md) | 工具类名称、间距换算、字号、圆角、颜色、滚动和覆盖顺序 |
+| [组件](docs/02-components.md) | 属性、事件、双向绑定、叠放、虚拟列表、锚定弹层和右键菜单 |
+| [CSS](docs/03-css.md) | 布局、文字、伪元素、过渡、关键帧、外部样式和主题 |
+| [Tailwind](docs/04-tailwind.md) | 间距、字号、对齐、圆角、明暗配色、滚动和覆盖顺序 |
 | [工程实践](docs/05-tooling.md) | 校验、预览、导入文本、复制、应用命令和常见诊断 |
 
 [应用入口与原生组件](docs/native.md) 是工程实践的补充，包含需要在独立工程里编译的 C++ 模块、Vue 组件和入口配置。
@@ -50,7 +50,7 @@ yuc snapshot src/app.vue --root src --out build/guide.png
 章节正文以 `docs/NN-*.md` 为准，顺序取自文件名和二级标题顺序。每节使用一个标题和短标签、一句介绍、动手提示、一到两个源码链接、说明表格和末尾提示。可复制 [响应式数据](docs/01-vue.md) 的第一节改写。表格两列之间用竖线分隔，内容中请避免竖线。
 
 1. 在 `src/demos/` 新建短小的 Vue 组件。推荐单个文件不超过 16 行，每个文件聚焦一个知识点。
-2. 把示例链接写进章节，第一份是可以直接运行的主文件，第二份可选。保持文件名与导入路径一致。
+2. 把示例链接写进章节，第一份是可以直接运行的 Vue 主文件，第二份可选，可以是 Vue 或 CSS 文件。保持文件名与导入路径一致。
 3. 运行下面的命令，使用 Python 3.9 或更高版本，无需安装第三方包。
 
 ```powershell
@@ -65,7 +65,7 @@ yuc check src/app.vue --root src
 
 章节划分参考 [Vue 官方指南](https://vuejs.org/guide/essentials/class-and-style.html)。Yuri UI 通过 yuc 把组件编译成 C++，文中的支持范围以本地框架和编译器为准。
 
-- 支持 `ref`、对象形式的 `:class`、`v-model` 和局部组件。暂不提供浏览器 DOM、`:style`、`computed`、`watch` 或插槽。
+- 支持 `ref`、对象形式的 `:class`、`v-model` 和局部组件。可在原生容器使用 `#contextmenu`，也可为声明内容参数的原生工厂提供默认插槽。暂不提供通用 Vue 插槽、浏览器 DOM、`:style`、`computed` 或 `watch`。
 - CSS 和 Tailwind 只实现原生可用的子集。具体用法见 [CSS](docs/03-css.md) 和 [Tailwind](docs/04-tailwind.md)。
 
 ## 许可证

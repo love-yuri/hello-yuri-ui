@@ -150,6 +150,7 @@ gap 只控制相邻子项之间的距离，容器边缘的空白由 padding 控�
 | `text-base / lg` | 对应 16px 和 18px，适合正文与小标题。 |
 | `text-xl / 2xl` | 对应 20px 和 24px。text-3xl、4xl、5xl 依次为 30、36、48px。 |
 | `text-[17px]` | 带长度单位会识别为字号。text-[#334155] 会识别为文字颜色。 |
+| `水平对齐` | text-left、text-center 和 text-right 分别在标签内左对齐、居中和右对齐。 |
 
 > 字重和字距可以用 scoped CSS 的 font-weight 和 letter-spacing 补充。
 
@@ -254,3 +255,19 @@ gap 只控制相邻子项之间的距离，容器边缘的空白由 padding 控�
 | `显式属性` | 控件直接设置的属性优先，例如静态 color 属性可以指定最终文字颜色。 |
 
 > hover:、md: 等变体语法未实现。需要悬停反馈时请使用 scoped CSS 的 :hover。
+
+## 暗色配色 · dark:
+
+在默认配色旁写上暗色主题的前景色与背景色。可同时使用色板和自定义颜色。
+
+**动手** 找出读书灯的两对颜色
+
+[tw_scheme.vue](../src/demos/tw_scheme.vue)
+
+| 写法 | 说明 |
+|---|---|
+| `dark:text-indigo-100` | 暗色主题下用浅色文字，亮色主题仍用 text-indigo-900。 |
+| `dark:bg-[#312951]` | 暗色主题下背景使用指定的十六进制颜色。 |
+| `dark: 的范围` | 仅支持 text-*、bg-* 中的颜色值。不能用来切换字号或布局。 |
+
+> 要同时控制多条规则，可在 scoped 样式内使用 @media (prefers-color-scheme: dark)。

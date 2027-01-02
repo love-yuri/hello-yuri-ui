@@ -30,7 +30,7 @@ def lessons():
             if title in titles or not title or not tag:
                 raise ValueError(f"{source.name} 中标题重复或标签为空 {title}")
             titles.add(title)
-            files = re.findall(r"\(\.\./src/demos/([a-z_0-9]+\.vue)\)", part)
+            files = re.findall(r"\(\.\./src/demos/([a-z_0-9]+\.(?:vue|css))\)", part)
             rows = []
             for line in lines:
                 if line.startswith("| ") and not line.startswith("| 写法 |"):
@@ -38,8 +38,8 @@ def lessons():
                     if not key or not value:
                         raise ValueError(line)
                     rows.append(f"{key}|{value}")
-            if len(files) not in (1, 2) or len(rows) < 3:
-                raise ValueError(f"{source.name} / {title} 需要 1～2 份示例和至少三条说明")
+            if len(files) not in (1, 2) or not files[0].endswith(".vue") or len(rows) < 3:
+                raise ValueError(f"{source.name} / {title} 需要 Vue 主文件、可选的关联文件和至少三条说明")
             for filename in files:
                 if not (DEMOS / filename).is_file():
                     raise ValueError(f"找不到示例文件 {filename}")
@@ -75,7 +75,8 @@ def render(template):
         members = [f"    {k}: {quote(v)}" for k, v in page.items()]
         for key, field in (("file", "code"), ("extra", "other")):
             filename = page[key]
-            symbol = Path(filename).stem + "Source" if filename else "''"
+            suffix = "CssSource" if filename.endswith(".css") else "Source"
+            symbol = Path(filename).stem + suffix if filename else "''"
             if filename:
                 imports.append(f"import {symbol} from './demos/{filename}?raw'")
             members.append(f"    {field}: {symbol}")
